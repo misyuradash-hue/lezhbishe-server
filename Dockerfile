@@ -1,10 +1,11 @@
-FROM gradle:8.5-jdk17 AS build
+FROM eclipse-temurin:17-jdk-alpine AS build
 WORKDIR /app
 COPY . .
-RUN gradle buildFatJar --no-daemon
+RUN chmod +x gradlew && ./gradlew installDist --no-daemon
 
 FROM eclipse-temurin:17-jre-alpine
 WORKDIR /app
-COPY --from=build /app/build/libs/*-all.jar app.jar
+COPY --from=build /app/build/install/ktor-sample /app
 EXPOSE 8080
-CMD ["java", "-jar", "app.jar"]
+CMD ["sh", "bin/ktor-sample"]
+
