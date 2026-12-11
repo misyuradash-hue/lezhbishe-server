@@ -36,9 +36,16 @@ data class FileItemDto(
     val ownerEmail: String
 )
 
-fun getDbConnection(): Connection {
-    val url = "jdbc:mariadb://sql7.freesqldatabase.com:3306/sql7842476"
-    return DriverManager.getConnection(url, "sql7842476", "bjKquCeMfH")
+un getDbConnection(asAdmin: Boolean = false): Connection {
+    val host = "hayabusa.proxy.rlwy.net"
+    val port = "29928"
+    val url = "jdbc:mariadb://$host:$port/lezhbishe_db?allowPublicKeyRetrieval=true&useSSL=false"
+
+    return if (asAdmin) {
+        DriverManager.getConnection(url, "app_admin", "admin_pass")
+    } else {
+        DriverManager.getConnection(url, "app_user", "user_pass")
+    }
 }
 
 fun Application.configureRouting() {
