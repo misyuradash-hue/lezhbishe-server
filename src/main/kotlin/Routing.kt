@@ -78,7 +78,7 @@ fun Application.configureRouting() {
             val req = call.receive<AdminLoginRequest>()
             if (req.login == "admin" && req.password == "admin1234") {
                 val adminEmail = "admin@lezhbishe.local"
-                getDbConnection().use { conn ->
+                 getDbConnection(asAdmin = true).use { conn ->
                     val stmt = conn.prepareStatement(
                         "INSERT INTO users (email, role) VALUES (?, 'admin') ON DUPLICATE KEY UPDATE role = 'admin'"
                     )
