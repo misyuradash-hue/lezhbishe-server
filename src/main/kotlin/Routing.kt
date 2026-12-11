@@ -36,7 +36,7 @@ data class FileItemDto(
     val ownerEmail: String
 )
 
-un getDbConnection(asAdmin: Boolean = false): Connection {
+fun getDbConnection(asAdmin: Boolean = false): Connection {
     val host = "hayabusa.proxy.rlwy.net"
     val port = "29928"
     val url = "jdbc:mariadb://$host:$port/lezhbishe_db?allowPublicKeyRetrieval=true&useSSL=false"
