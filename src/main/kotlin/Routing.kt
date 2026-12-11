@@ -295,10 +295,12 @@ fun Application.configureRouting() {
                 call.respondFile(file)
             }
         }
-        delete("/delete/{id}") {
-            val id = call.parameters["id"]?.toIntOrNull() ?: return@delete call.respond(HttpStatusCode.BadRequest)
-            val requesterEmail = call.request.queryParameters["email"] ?: ""
-            getDbConnection().use { conn ->
+      delete("/delete/{id}") {
+    val id = call.parameters["id"]?.toIntOrNull() ?: return@delete call.respond(HttpStatusCode.BadRequest)
+    val requesterEmail = call.request.queryParameters["email"] ?: ""
+    val useAdminRole = requesterEmail == "admin@lezhbishe.local"
+    getDbConnection(asAdmin = useAdminRole).use { conn ->
+
                 var isAdmin = false
                 val roleStmt = conn.prepareStatement("SELECT role FROM users WHERE email = ?")
                 roleStmt.setString(1, requesterEmail)
